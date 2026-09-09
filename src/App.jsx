@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowRight, Menu as MenuIcon, Phone, Mail, MapPin, Star, CheckCircle, MessageCircle, Calculator, Utensils, PartyPopper, Briefcase, Tent, Users, Award, Heart, Target, Soup, Sparkles, Palette, Clock, Calendar } from 'lucide-react';
+import Footer from './components/Footer';
 
 function App() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -11,14 +12,14 @@ function App() {
   const [currentHeroSlide, setCurrentHeroSlide] = useState(0);
 
   const productHeroImages = [
-    "public/Product/AwadhiBiryani.png",
-    "public/Product/DalMakhani.png",
-    "public/Product/ShahiPaneer.png",
-    "public/Product/MixvegAloo.png",
-    "public/Product/MalaiKofta.png",
-    "public/Product/TandooriNaan&Breads.png",
-    "public/Product/LiveChaatCounter.png",
-    "public/Product/RoyalIndianSweets(GulabJamun).png"
+    "/product/AwadhiBiryani.png",
+    "/product/DalMakhani.png",
+    "/product/ShahiPaneer.png",
+    "/product/MixvegAloo.png",
+    "/product/MalaiKofta.png",
+    "/product/TandooriNaan&Breads.png",
+    "/product/LiveChaatCounter.png",
+    "/product/RoyalIndianSweets(GulabJamun).png"
   ];
 
   useEffect(() => {
@@ -36,10 +37,90 @@ function App() {
   }, [productHeroImages.length]);
 
   const services = [
-    { title: 'Wedding Catering', icon: <PartyPopper size={40} />, desc: 'Make your special day unforgettable with our exquisite wedding menus and impeccable service.' },
-    { title: 'Corporate Events', icon: <Briefcase size={40} />, desc: 'Professional catering services for your business meetings, conferences, and corporate gatherings.' },
-    { title: 'Birthday Parties', icon: <Users size={40} />, desc: 'Celebrate milestones with delicious food that brings joy to every guest.' },
-    { title: 'Outdoor Catering', icon: <Utensils size={40} />, desc: 'From picnics to large outdoor events, we bring the feast to any location.' }
+    { 
+      title: 'Catering Services', 
+      image: '/slide/1.jpeg', 
+      items: [
+        'Wedding Catering',
+        'Birthday Party Catering',
+        'Corporate Event Catering',
+        'Engagement & Reception Catering',
+        'Outdoor & Indoor Catering',
+        'Veg & Non-Veg Food Services',
+        'Live Food Counters',
+        'Buffet Arrangement'
+      ] 
+    },
+    { 
+      title: 'Event Management Support', 
+      image: '/slide2/11.jpeg', 
+      items: [
+        'Complete Event Setup',
+        'Decoration Coordination',
+        'Stage Setup',
+        'Seating Arrangement'
+      ] 
+    },
+    { 
+      title: 'LED & Lighting Services', 
+      image: '/slide2/2.jpeg', 
+      items: [
+        'LED Wall Booking',
+        'DJ Lighting Setup',
+        'Decorative Lights',
+        'Sound & Display Setup'
+      ] 
+    },
+    { 
+      title: 'Hospitality Staff Services', 
+      image: '/gallary/event-4.jpeg', 
+      items: [
+        'Waiter / Waitress Services',
+        'Professional Serving Staff',
+        'Event Helpers',
+        'Uniformed Catering Staff'
+      ] 
+    },
+    { 
+      title: 'Tent & Venue Setup', 
+      image: '/slide2/17.jpeg', 
+      items: [
+        'Tent House Arrangement',
+        'Dining Table Setup',
+        'Chair & Furniture Arrangement',
+        'Water & Serving Counters'
+      ] 
+    },
+    { 
+      title: 'Special Food Counters', 
+      image: '/product/LiveChaatCounter.png', 
+      items: [
+        'Live Chaat Counter',
+        'Tandoor Counter',
+        'Sweet Counter',
+        'Mocktail & Beverage Counter'
+      ] 
+    },
+    { 
+      title: 'Bulk Food Orders', 
+      image: '/product/AwadhiBiryani.png', 
+      items: [
+        'Marriage Functions',
+        'School/College Events',
+        'Office Parties',
+        'Festival Catering'
+      ] 
+    },
+    { 
+      title: 'Waitress Services', 
+      image: '/gallary/waitress.jpeg', 
+      items: [
+        'Professional Female Staff',
+        'Welcome & Greeting Girls',
+        'VIP Event Service',
+        'Uniformed Waitresses'
+      ] 
+    }
   ];
 
   const sliderImages = [
@@ -79,42 +160,42 @@ function App() {
     {
       name: "Shahi Paneer",
       desc: "Rich, creamy, and aromatic paneer cooked in a royal tomato-cashew gravy.",
-      image: "public/Product/ShahiPaneer.png"
+      image: "/product/ShahiPaneer.png"
     },
     {
       name: "Dal Makhani",
       desc: "Slow-cooked black lentils simmered overnight with fresh cream and butter.",
-      image: "public/Product/DalMakhani.png"
+      image: "/product/DalMakhani.png"
     },
     {
       name: "Awadhi Biryani",
       desc: "Fragrant basmati rice cooked with authentic Awadhi spices and saffron.",
-      image: "public/Product/AwadhiBiryani.png"
+      image: "/product/AwadhiBiryani.png"
     },
     {
       name: "Mix Veg & Jeera Aloo",
       desc: "Perfectly roasted potatoes and mixed vegetables tossed with roasted cumin seeds and spices.",
-      image: "public/Product/MixvegAloo.png"
+      image: "/product/MixvegAloo.png"
     },
     {
       name: "Malai Kofta",
       desc: "Melt-in-your-mouth paneer dumplings in a rich, creamy white gravy.",
-      image: "public/Product/MalaiKofta.png"
+      image: "/product/MalaiKofta.png"
     },
     {
       name: "Tandoori Naan & Breads",
       desc: "Soft, fluffy Indian breads baked in a traditional tandoor, brushed with butter.",
-      image: "public/Product/TandooriNaan&Breads.png"
+      image: "/product/TandooriNaan&Breads.png"
     },
     {
       name: "Live Chaat Counter",
       desc: "Live counter serving crispy puris, tikki, and tangy street-style snacks.",
-      image: "public/Product/LiveChaatCounter.png"
+      image: "/product/LiveChaatCounter.png"
     },
     {
       name: "Royal Indian Sweets",
       desc: "Warm Gulab Jamuns, Rasmalai, and premium sweets to complete your feast.",
-      image: "public/Product/RoyalIndianSweets(GulabJamun).png"
+      image: "/product/RoyalIndianSweets(GulabJamun).png"
     }
   ];
 
@@ -199,7 +280,7 @@ function App() {
               <div className="container">
                 <div className="about-grid">
                   <div className="about-content">
-                    <h2 className="section-title text-left" style={{ fontSize: '3.5rem', lineHeight: '1.2', marginBottom: '1.5rem', color: 'var(--secondary-color)' }}>
+                    <h2 className="page-title text-left" style={{ marginBottom: '1.5rem' }}>
                       Best Catering Service in Lucknow & Gonda
                     </h2>
                     <p className="section-text text-left" style={{ marginBottom: '1.5rem', fontSize: '1.125rem' }}>
@@ -235,11 +316,18 @@ function App() {
                 <div className="grid-4" style={{ marginTop: '3rem' }}>
                   {services.map((service, index) => (
                     <div key={index} className="service-card" style={{ padding: '2rem', background: '#fff', borderRadius: '1rem', boxShadow: '0 4px 15px rgba(0,0,0,0.05)', textAlign: 'left' }}>
-                      <div className="icon-container" style={{ color: 'var(--primary-color)', marginBottom: '1.5rem' }}>
-                        {service.icon}
+                      <div className="service-image-container" style={{ width: '100%', height: '200px', borderRadius: '0.5rem', overflow: 'hidden', marginBottom: '1.5rem' }}>
+                        <img src={service.image} alt={service.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                       </div>
-                      <h3 className="service-title" style={{ fontSize: '1.5rem', marginBottom: '1rem', color: 'var(--secondary-color)' }}>{service.title}</h3>
-                      <p className="service-desc" style={{ color: 'var(--text-secondary)', lineHeight: '1.6' }}>{service.desc}</p>
+                      <h3 className="service-title" style={{ fontSize: '1.5rem', marginBottom: '1.5rem', color: 'var(--secondary-color)' }}>{service.title}</h3>
+                      <ul className="service-list" style={{ color: 'var(--text-secondary)', lineHeight: '1.8', listStyleType: 'none', padding: 0, margin: 0 }}>
+                        {service.items.map((item, i) => (
+                          <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem', marginBottom: '0.5rem' }}>
+                            <CheckCircle size={16} style={{ color: 'var(--primary-color)', flexShrink: 0, marginTop: '0.2rem' }} />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   ))}
                 </div>
@@ -301,11 +389,11 @@ function App() {
           <div className="bg-cream" style={{ paddingBottom: '4rem' }}>
             <section className="section" style={{ paddingBottom: '2rem' }}>
               <div className="container">
-                <h2 className="section-title text-center" style={{ fontSize: '3.5rem', marginBottom: '0.5rem' }}>About Yadav Caterers</h2>
+                <h2 className="page-title text-center" style={{ marginBottom: '0.5rem' }}>About Yadav Caterers</h2>
                 <p className="section-subtitle text-center" style={{ letterSpacing: '2px', textTransform: 'uppercase', marginBottom: '4rem' }}>TRADITION • QUALITY • EXCELLENCE</p>
 
-                <div className="about-grid" style={{ gap: '4rem', alignItems: 'flex-start' }}>
-                  <div className="about-image-wrapper" style={{ borderRadius: '1rem', overflow: 'hidden', height: '600px', boxShadow: '0 10px 30px rgba(0,0,0,0.1)' }}>
+                <div className="about-grid about-grid-large-gap">
+                  <div className="about-image-wrapper">
                     <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=800&q=80" alt="Our Chefs" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   </div>
                   <div className="about-content" style={{ padding: '2rem 0' }}>
@@ -352,7 +440,7 @@ function App() {
 
             {/* Mission & Vision */}
             <section className="container" style={{ marginBottom: '4rem' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '2rem' }}>
                 <div style={{ padding: '3rem', background: 'var(--light-cream)', borderRadius: '1rem', border: '1px solid rgba(217,119,6,0.1)' }}>
                   <h3 style={{ fontSize: '1.75rem', color: 'var(--secondary-color)', marginBottom: '1rem' }}>Our Mission</h3>
                   <p style={{ color: 'var(--text-secondary)', lineHeight: '1.7' }}>
@@ -409,9 +497,18 @@ function App() {
               <div className="grid-4">
                 {services.map((service, index) => (
                   <div key={index} className="service-card">
-                    <div className="service-icon">{service.icon}</div>
-                    <h3 className="service-title">{service.title}</h3>
-                    <p className="service-desc">{service.desc}</p>
+                    <div className="service-image-container" style={{ width: '100%', height: '200px', borderRadius: '0.5rem', overflow: 'hidden', marginBottom: '1.5rem' }}>
+                      <img src={service.image} alt={service.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    </div>
+                    <h3 className="service-title" style={{ marginBottom: '1.5rem' }}>{service.title}</h3>
+                    <ul className="service-list" style={{ color: 'var(--text-secondary)', lineHeight: '1.8', listStyleType: 'none', padding: 0, margin: 0, textAlign: 'left' }}>
+                      {service.items.map((item, i) => (
+                        <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', marginBottom: '0.75rem' }}>
+                          <CheckCircle size={18} style={{ color: 'var(--primary-color)', flexShrink: 0, marginTop: '0.2rem' }} />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 ))}
               </div>
@@ -452,7 +549,7 @@ function App() {
         {activePage === 'gallery' && (
           <section className="section bg-cream" style={{ minHeight: '60vh' }}>
             <div className="container">
-              <h2 className="section-title text-center" style={{ fontSize: '3.5rem', marginBottom: '0.5rem' }}>Event Gallery</h2>
+              <h2 className="page-title text-center" style={{ marginBottom: '0.5rem' }}>Event Gallery</h2>
               <p className="section-subtitle text-center" style={{ letterSpacing: '2px', textTransform: 'uppercase', marginBottom: '3rem' }}>MOMENTS WE'VE MADE MEMORABLE</p>
 
               <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap', marginBottom: '4rem' }}>
@@ -467,7 +564,7 @@ function App() {
                 ))}
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '1.5rem' }}>
+              <div className="gallery-grid">
                 {(() => {
                   let start = 1, count = 42;
                   if (galleryFilter === 'Wedding') { start = 1; count = 15; }
@@ -480,7 +577,7 @@ function App() {
                     return (
                       <div key={`gallery-${imgIndex}`} style={{ borderRadius: '1rem', overflow: 'hidden', boxShadow: '0 4px 15px rgba(0,0,0,0.1)', height: '250px', cursor: 'pointer' }}>
                         <img 
-                          src={`public/gallary/event-${imgIndex}.jpeg`} 
+                          src={`/gallary/event-${imgIndex}.jpeg`} 
                           alt={`${galleryFilter} Event ${i + 1}`} 
                           style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.3s ease' }} 
                           onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
@@ -499,11 +596,11 @@ function App() {
         {activePage === 'booking' && (
           <section className="section bg-cream" style={{ minHeight: '80vh', padding: '4rem 0' }}>
             <div className="container">
-              <h2 className="section-title text-center" style={{ fontSize: '3.5rem', marginBottom: '0.5rem' }}>Book Your Event</h2>
+              <h2 className="page-title text-center" style={{ marginBottom: '0.5rem' }}>Book Your Event</h2>
               <p className="section-subtitle text-center" style={{ letterSpacing: '2px', textTransform: 'uppercase', marginBottom: '3rem' }}>LET'S MAKE IT MEMORABLE</p>
 
               <div style={{ maxWidth: '800px', margin: '0 auto', background: '#fff', padding: '3rem', borderRadius: '1rem', boxShadow: '0 10px 30px rgba(0,0,0,0.05)' }}>
-                <form style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
+                <form className="form-grid">
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
                     <label style={{ fontSize: '0.9rem', marginBottom: '0.5rem', color: 'var(--text-color)' }}>Full Name *</label>
                     <input type="text" placeholder="Enter your full name" style={{ padding: '0.8rem 1rem', borderRadius: '0.5rem', border: '1px solid rgba(0,0,0,0.1)', outline: 'none' }} />
@@ -524,7 +621,7 @@ function App() {
                     <input type="date" style={{ padding: '0.8rem 1rem', borderRadius: '0.5rem', border: '1px solid rgba(0,0,0,0.1)', outline: 'none', color: 'var(--text-color)' }} />
                   </div>
 
-                  <div style={{ display: 'flex', flexDirection: 'column', gridColumn: '1 / -1' }}>
+                  <div className="form-full" style={{ display: 'flex', flexDirection: 'column' }}>
                     <label style={{ fontSize: '0.9rem', marginBottom: '0.5rem', color: 'var(--text-color)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                       <MapPin size={16} style={{ color: 'var(--primary-color)' }} /> Event Location *
                     </label>
@@ -548,7 +645,7 @@ function App() {
                     </select>
                   </div>
 
-                  <div style={{ display: 'flex', flexDirection: 'column', gridColumn: '1 / -1' }}>
+                  <div className="form-full" style={{ display: 'flex', flexDirection: 'column' }}>
                     <label style={{ fontSize: '0.9rem', marginBottom: '0.5rem', color: 'var(--text-color)' }}>Select Package</label>
                     <select style={{ padding: '0.8rem 1rem', borderRadius: '0.5rem', border: '1px solid rgba(0,0,0,0.1)', outline: 'none', background: '#fff', color: 'var(--text-secondary)' }}>
                       <option value="">Choose a package (optional)</option>
@@ -559,12 +656,12 @@ function App() {
                     </select>
                   </div>
 
-                  <div style={{ display: 'flex', flexDirection: 'column', gridColumn: '1 / -1' }}>
+                  <div className="form-full" style={{ display: 'flex', flexDirection: 'column' }}>
                     <label style={{ fontSize: '0.9rem', marginBottom: '0.5rem', color: 'var(--text-color)' }}>Additional Message</label>
                     <textarea rows="4" placeholder="Any special requirements or preferences..." style={{ padding: '0.8rem 1rem', borderRadius: '0.5rem', border: '1px solid rgba(0,0,0,0.1)', outline: 'none', resize: 'vertical' }}></textarea>
                   </div>
 
-                  <div style={{ gridColumn: '1 / -1', marginTop: '1rem' }}>
+                  <div className="form-full" style={{ marginTop: '1rem' }}>
                     <button type="button" className="btn-primary" style={{ width: '100%', borderRadius: '2rem', padding: '1rem', fontSize: '1.1rem', fontWeight: '500' }}>Submit Booking Request</button>
                   </div>
                 </form>
@@ -577,10 +674,10 @@ function App() {
         {activePage === 'contact' && (
           <section className="section bg-cream">
             <div className="container">
-              <h2 className="section-title text-center" style={{ fontSize: '3.5rem', marginBottom: '0.5rem' }}>Contact Us</h2>
+              <h2 className="page-title text-center" style={{ marginBottom: '0.5rem' }}>Contact Us</h2>
               <p className="section-subtitle text-center" style={{ letterSpacing: '2px', textTransform: 'uppercase', marginBottom: '4rem' }}>WE'D LOVE TO HEAR FROM YOU</p>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '4rem', marginBottom: '4rem' }}>
+              <div className="contact-grid" style={{ marginBottom: '4rem' }}>
                 {/* Left Column: Info */}
                 <div>
                   <h3 style={{ fontSize: '2rem', color: 'var(--secondary-color)', marginBottom: '1.5rem' }}>Get in Touch</h3>
@@ -646,9 +743,9 @@ function App() {
               </div>
 
               {/* Map */}
-              <div style={{ width: '100%', height: '400px', borderRadius: '1rem', overflow: 'hidden', boxShadow: '0 4px 15px rgba(0,0,0,0.05)' }}>
+              <div className="map-container">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1m3!1m2!1s0x399bfd991f32b16b%3A0x93ccba8909978be7!2sLucknow%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1701234567890!5m2!1sen!2sin"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d227748.2834460592!2d80.8024273867687!3d26.84862312297374!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bfd991f32b16b%3A0x93ccba8909978be0!2sLucknow%2C+Uttar+Pradesh!5e0!3m2!1sen!2sin!4v1715510000000!5m2!1sen!2sin"
                   width="100%"
                   height="100%"
                   style={{ border: 0 }}
@@ -726,45 +823,7 @@ function App() {
 
       </div> {/* End dynamic content wrapper */}
 
-      {/* Footer (Always visible) */}
-      <footer className="footer">
-        <div className="container grid-3 footer-grid">
-          <div className="footer-col">
-            <div className="nav-logo" style={{ color: 'white', marginBottom: '1rem', cursor: 'pointer' }} onClick={() => handleNavClick('home')}>
-              <span className="yadav" style={{ color: 'var(--primary-color)' }}>Yadav</span>
-              <span className="caterers" style={{ color: '#fff' }}>Caterers</span>
-            </div>
-            <p className="footer-text">Delivering the authentic taste of Awadh to your special occasions. Your satisfaction is our priority.</p>
-            <div className="social-links">
-              <a href="#">FB</a>
-              <a href="#">IG</a>
-            </div>
-          </div>
-          <div className="footer-col">
-            <h3 className="footer-title">Quick Links</h3>
-            <ul className="footer-links">
-              <li><a href="#home" onClick={(e) => { e.preventDefault(); handleNavClick('home'); }}>Home</a></li>
-              <li><a href="#about" onClick={(e) => { e.preventDefault(); handleNavClick('about'); }}>About Us</a></li>
-              <li><a href="#menu" onClick={(e) => { e.preventDefault(); handleNavClick('menu'); }}>Menu</a></li>
-              <li><a href="#contact" onClick={(e) => { e.preventDefault(); handleNavClick('contact'); }}>Contact</a></li>
-            </ul>
-          </div>
-          <div className="footer-col">
-            <h3 className="footer-title">Contact Info</h3>
-            <ul className="footer-contact">
-              <li><Phone size={18} /> +91 9565166899, +91 9565314883</li>
-              <li><Mail size={18} /> yadavcaterers2003@gmail.com</li>
-              <li><MapPin size={18} /> Rajajipuram (Lucknow) & Bakhrauli (Gonda)</li>
-              <li><a href="http://www.theyadavcaterers.in" target="_blank" rel="noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>www.theyadavcaterers.in</a></li>
-            </ul>
-          </div>
-        </div>
-        <div className="footer-bottom">
-          <div className="container">
-            <p>&copy; 2026 Yadav Caterers. All rights reserved.</p>
-          </div>
-        </div>
-      </footer>
+      <Footer handleNavClick={handleNavClick} />
 
       {/* Floating WhatsApp Button */}
       <a href="https://wa.me/919565166899" className="whatsapp-float" target="_blank" rel="noopener noreferrer">
