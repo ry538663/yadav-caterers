@@ -1,15 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, Menu as MenuIcon, Phone, Mail, MapPin, Star, CheckCircle, Calculator, Utensils, PartyPopper, Briefcase, Tent, Users, Award, Heart, Target, Soup, Sparkles, Palette, Clock, Calendar } from 'lucide-react';
+import { ArrowRight, Menu as MenuIcon, Phone, Mail, MapPin, Star, CheckCircle, Utensils, PartyPopper, Briefcase, Tent, Users, Award, Heart, Target, Soup, Sparkles, Palette, Clock, Calendar } from 'lucide-react';
 import Footer from './components/Footer';
 import { ShopHighlightSection, ShopPage } from './components/Shop';
 import WhatsAppIcon from './components/WhatsAppIcon';
 import { BookingForm, ContactForm } from './components/BookingContactForms';
+import PlatterMenu from './components/PlatterMenu';
 
 function App() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activePage, setActivePage] = useState('home');
-  const [guests, setGuests] = useState(100);
-  const [platePrice, setPlatePrice] = useState(1200);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [galleryFilter, setGalleryFilter] = useState('All');
   const [currentHeroSlide, setCurrentHeroSlide] = useState(0);
@@ -57,7 +56,7 @@ function App() {
     },
     {
       title: 'Event Management Support',
-      image: '/slide2/11.jpeg',
+      image: '/slide2/event%20manager.jpg',
       items: [
         'Complete Event Setup',
         'Decoration Coordination',
@@ -77,7 +76,7 @@ function App() {
     },
     {
       title: 'Hospitality Staff Services',
-      image: '/gallary/event-4.jpeg',
+      image: '/slide2/wateress.jpeg',
       items: [
         'Waiter / Waitress Services',
         'Professional Serving Staff',
@@ -495,6 +494,8 @@ function App() {
                   View / Download Full Menu
                 </a>
               </div>
+
+              <PlatterMenu handleNavClick={handleNavClick} />
             </div>
           </section>
         )}
@@ -636,37 +637,7 @@ function App() {
           <>
             <section className="section">
               <div className="container">
-                <div className="calculator-wrapper">
-                  <div className="calc-content">
-                    <h2 className="section-title" style={{ textAlign: 'left', marginBottom: '1rem' }}>Estimate Your Event Cost</h2>
-                    <p className="section-text" style={{ marginBottom: '2rem' }}>
-                      Use our simple price calculator to get an idea of your catering budget.
-                    </p>
-                    <div className="calc-form">
-                      <div className="form-group">
-                        <label>Number of Guests</label>
-                        <input type="number" value={guests} onChange={(e) => setGuests(Number(e.target.value))} min="10" />
-                      </div>
-                      <div className="form-group">
-                        <label>Price Per Plate (₹)</label>
-                        <select value={platePrice} onChange={(e) => setPlatePrice(Number(e.target.value))}>
-                          <option value="800">Standard Veg (₹800)</option>
-                          <option value="1200">Premium Veg (₹1200)</option>
-                          <option value="1500">Standard Non-Veg (₹1500)</option>
-                          <option value="2000">Royal Awadhi (₹2000)</option>
-                          <option value="">Other </option>
-                        </select>
-                      </div>
-                      <div className="calc-result">
-                        <span className="result-label">Estimated Cost:</span>
-                        <span className="result-value">₹{(guests * platePrice).toLocaleString('en-IN')}</span>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="calc-image">
-                    <Calculator size={100} className="text-primary opacity-20" />
-                  </div>
-                </div>
+                <PlatterMenu handleNavClick={handleNavClick} initialVisibleCount={2} isStandalone />
               </div>
             </section>
 

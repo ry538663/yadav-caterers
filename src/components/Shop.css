@@ -330,10 +330,16 @@
   border: 1.5px solid rgba(0, 0, 0, 0.12);
   background: #ffffff;
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: 16px;
   color: var(--text-primary);
   outline: none;
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+@media (min-width: 640px) {
+  .shop-search-input {
+    font-size: 0.95rem;
+  }
 }
 
 .shop-search-input:focus {

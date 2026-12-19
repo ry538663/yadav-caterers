@@ -252,7 +252,7 @@ export function ShopHighlightSection({ onOpenShop }) {
             Fresh Sweets • Pure Dairy • Snacks &amp; Chai • Fast Food &amp; Chaat
           </p>
           <p className="shop-highlight-desc">
-            Shahi catering ke saath ab hamari nayi shop par har roz taaza mithai, shuddh paneer, khoya, matar, garam samosa-pakodi, chai aur tasty fast food uplabdh hai.
+            Along with our royal catering services, visit our new shop for freshly made sweets, pure paneer, khoya, green matar, crispy samosa-pakodi, masala chai, and delicious fast food every day.
           </p>
           <p style={{ marginTop: '0.75rem', fontSize: '0.92rem', color: 'var(--secondary-color)', fontWeight: 600 }}>
             <MapPin size={15} style={{ display: 'inline', verticalAlign: '-2px', marginRight: '4px' }} />
@@ -297,7 +297,7 @@ export function ShopHighlightSection({ onOpenShop }) {
             <ArrowRight size={18} />
           </button>
           <a
-            href={getWhatsAppUrl('Namaste Yadav Sweets & Caterers! Mujhe shop items / today\'s rate ki jaankari chahiye.')}
+            href={getWhatsAppUrl("Hello Yadav Sweets & Caterers! I would like to know about your shop items and today's rates.")}
             target="_blank"
             rel="noopener noreferrer"
             className="shop-whatsapp-btn"
@@ -351,7 +351,7 @@ export function ShopPage({ initialCategory = 'All', handleNavClick }) {
             SWEETS • DAIRY PRODUCTS • SNACKS &amp; CHAI • FAST FOOD &amp; CHAAT
           </p>
           <p className="shop-hero-desc">
-            Taazi mithai, shuddh paneer-khoya-matar, garam samosa, pakodi, kulhad chai, aur garma-garam fast food &amp; chaat — daily walk-in, takeaway aur party bulk orders ke liye.
+            Fresh sweets, pure paneer, khoya, green matar, hot samosa, pakodi, kulhad chai, and delicious fast food &amp; chaat — available daily for walk-in, takeaway, and bulk party orders.
           </p>
           <div className="shop-trust-row">
             <span className="shop-trust-pill">
@@ -451,7 +451,7 @@ export function ShopPage({ initialCategory = 'All', handleNavClick }) {
                           <span className="shop-item-rate">Rate on WhatsApp</span>
                           <a
                             href={getWhatsAppUrl(
-                              `Namaste Yadav Sweets & Caterers! Mujhe "${item.name}" (${item.category}) ka price / order jaanna hai.`
+                              `Hello Yadav Sweets & Caterers! I would like to order / check the price of "${item.name}" (${item.category}).`
                             )}
                             target="_blank"
                             rel="noopener noreferrer"
@@ -476,7 +476,7 @@ export function ShopPage({ initialCategory = 'All', handleNavClick }) {
               Visit Our Shop
             </h2>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.96rem' }}>
-              Fresh sweets, pure dairy products, evening snacks &amp; fast food ke liye hamari shop par aayein ya sidha WhatsApp par order karein.
+              Visit our shop for fresh sweets, pure dairy products, evening snacks, and fast food — or place your order directly on WhatsApp.
             </p>
             <div className="shop-info-list">
               <div className="shop-info-row">
@@ -505,11 +505,11 @@ export function ShopPage({ initialCategory = 'All', handleNavClick }) {
           <div className="shop-bulk-box">
             <h3 className="shop-bulk-title">Bulk &amp; Festival Orders</h3>
             <p className="shop-bulk-text">
-              Shaadi, puja, birthday ya tyohar ke liye fresh <strong>Paneer, Khoya (Mawa), Matar, Mithai Boxes</strong> aur <strong>Samosa-Chaat</strong> bulk order par special rate uplabdh hai.
+              Special bulk pricing available for weddings, pujas, birthdays, and festivals on fresh <strong>Paneer, Khoya (Mawa), Green Matar, Mithai Boxes</strong>, and <strong>Samosa-Chaat</strong>.
             </p>
             <div className="shop-bulk-actions">
               <a
-                href={getWhatsAppUrl('Namaste Yadav Sweets & Caterers! Mujhe bulk order (Paneer / Khoya / Matar / Sweets / Snacks) ke liye quote chahiye.')}
+                href={getWhatsAppUrl('Hello Yadav Sweets & Caterers! I would like a quote for a bulk order (Paneer / Khoya / Matar / Sweets / Snacks).')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="shop-whatsapp-btn"

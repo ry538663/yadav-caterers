@@ -33,7 +33,7 @@ const buildWhatsAppUrl = (text) =>
 
 const formatBookingWhatsApp = (data) =>
   [
-    'Namaste Yadav Caterers! New Event Booking Request:',
+    'Hello Yadav Caterers! New Event Booking Request:',
     '',
     `Name: ${data.fullName}`,
     `Phone: ${data.phone}`,
@@ -50,7 +50,7 @@ const formatBookingWhatsApp = (data) =>
 
 const formatContactWhatsApp = (data) =>
   [
-    'Namaste Yadav Caterers! New Inquiry:',
+    'Hello Yadav Caterers! New Inquiry:',
     '',
     `Name: ${data.name}`,
     `Phone: ${data.phone}`,
@@ -117,7 +117,7 @@ export function BookingForm() {
       setFormData(INITIAL_BOOKING);
     } catch (err) {
       setErrorMessage(
-        err?.message || 'Email server se connect nahi ho paya. Neeche WhatsApp se seedha bhej dein!'
+        err?.message || 'Could not reach the email server. Please send your booking directly on WhatsApp below.'
       );
       setStatus('error');
     }
@@ -129,7 +129,7 @@ export function BookingForm() {
         <CheckCircle size={48} className="bc-status-icon" />
         <h3 className="bc-status-title">Booking Request Sent!</h3>
         <p className="bc-status-text">
-          Dhanyawad <strong>{lastSubmitted.fullName}</strong>! Aapki booking details hamare Gmail par safely pahunch gayi hain. Fast confirmation ke liye neeche button daba kar WhatsApp par bhi message bhejein!
+          Thank you, <strong>{lastSubmitted.fullName}</strong>! Your booking details have been sent to our email. For faster confirmation, you can also send them directly on WhatsApp below.
         </p>
         <div className="bc-status-actions">
           <a
@@ -343,7 +343,7 @@ export function BookingForm() {
           )}
         </button>
         <p className="bc-helper-note">
-          Submit karne par aapki details email par save ho jayengi aur turant WhatsApp chat ka option milega.
+          Submitting saves your booking details to our email and gives you an instant option to chat on WhatsApp.
         </p>
       </div>
     </form>
@@ -384,7 +384,7 @@ export function ContactForm() {
       setFormData(INITIAL_CONTACT);
     } catch (err) {
       setErrorMessage(
-        err?.message || 'Message send nahi ho paya. Neeche WhatsApp se seedha sampark karein!'
+        err?.message || 'Could not send your message right now. Please contact us directly on WhatsApp below.'
       );
       setStatus('error');
     }
@@ -396,7 +396,7 @@ export function ContactForm() {
         <CheckCircle size={44} className="bc-status-icon" />
         <h3 className="bc-status-title">Message Sent!</h3>
         <p className="bc-status-text">
-          Dhanyawad <strong>{lastSubmitted.name}</strong>! Aapka message hamare Gmail par pahunch gaya hai. Turant baat karne ke liye WhatsApp par bhi message bhejein.
+          Thank you, <strong>{lastSubmitted.name}</strong>! Your message has been sent to our email. For a quick reply, feel free to chat with us on WhatsApp below.
         </p>
         <div className="bc-status-actions">
           <a
