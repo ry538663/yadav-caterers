@@ -1,0 +1,187 @@
+/* Scoped Booking & Contact Form Status Styles */
+
+.bc-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.bc-label {
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.bc-label svg {
+  color: var(--primary-color);
+  flex-shrink: 0;
+}
+
+.bc-input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  outline: none;
+  background: #ffffff;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bc-input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.14);
+}
+
+.bc-textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.bc-submit-btn {
+  width: 100%;
+  border-radius: 2rem;
+  padding: 0.95rem 1.5rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.bc-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.bc-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bc-helper-note {
+  margin-top: 0.75rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* Status Cards */
+.bc-status-card {
+  text-align: center;
+  padding: 2rem 1.25rem;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, #F0FDF4 0%, #DCFCE7 100%);
+  border: 1px solid #86EFAC;
+}
+
+@media (min-width: 640px) {
+  .bc-status-card {
+    padding: 2.5rem 2rem;
+  }
+}
+
+.bc-status-icon {
+  color: #16A34A;
+  margin: 0 auto 1rem;
+}
+
+.bc-status-title {
+  font-family: var(--font-heading);
+  color: #14532D;
+  font-size: clamp(1.5rem, 4vw, 1.9rem);
+  margin-bottom: 0.65rem;
+}
+
+.bc-status-text {
+  color: #166534;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  max-width: 520px;
+  margin: 0 auto 1.5rem;
+}
+
+.bc-status-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0.85rem;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+@media (min-width: 520px) {
+  .bc-status-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    max-width: none;
+  }
+}
+
+.bc-wa-btn {
+  background-color: #16A34A;
+  color: #ffffff;
+  padding: 0.8rem 1.65rem;
+  border-radius: 9999px;
+  border: none;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.96rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.bc-wa-btn:hover {
+  background-color: #15803D;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(21, 128, 61, 0.28);
+}
+
+.bc-error-box {
+  margin-top: 1rem;
+  padding: 1rem 1.15rem;
+  border-radius: 0.75rem;
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  color: #991B1B;
+  font-size: 0.92rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bc-error-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  line-height: 1.5;
+}
+
+.bc-error-head svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+@keyframes bcSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.bc-spin {
+  animation: bcSpin 0.8s linear infinite;
+}

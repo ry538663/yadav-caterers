@@ -3,6 +3,7 @@ import { ArrowRight, Menu as MenuIcon, Phone, Mail, MapPin, Star, CheckCircle, C
 import Footer from './components/Footer';
 import { ShopHighlightSection, ShopPage } from './components/Shop';
 import WhatsAppIcon from './components/WhatsAppIcon';
+import { BookingForm, ContactForm } from './components/BookingContactForms';
 
 function App() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -44,12 +45,12 @@ function App() {
       title: 'Catering Services',
       image: '/slide/1.jpeg',
       items: [
-        'Wedding Catering',
-        'Birthday Party Catering',
-        'Corporate Event Catering',
-        'Engagement & Reception Catering',
+        'Wedding ',
+        'Birthday Party ',
+        'Corporate Event ',
+        'Engagement & Reception ',
         'Outdoor & Indoor Catering',
-        'Veg & Non-Veg Food Services',
+        'Veg Food Services',
         'Live Food Counters',
         'Buffet Arrangement'
       ]
@@ -119,6 +120,7 @@ function App() {
       image: '/gallary/waitress.jpeg',
       items: [
         'Professional Female Staff',
+        'Professional Male Staff',
         'Welcome & Greeting Girls',
         'VIP Event Service',
         'Uniformed Waitresses'
@@ -552,71 +554,7 @@ function App() {
               <p className="section-subtitle text-center" style={{ letterSpacing: '2px', textTransform: 'uppercase', marginBottom: '3rem' }}>LET'S MAKE IT MEMORABLE</p>
 
               <div className="form-card" style={{ maxWidth: '800px', margin: '0 auto' }}>
-                <form className="form-grid">
-                  <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <label style={{ fontSize: '0.9rem', marginBottom: '0.5rem', color: 'var(--text-color)' }}>Full Name *</label>
-                    <input type="text" placeholder="Enter your full name" style={{ padding: '0.8rem 1rem', borderRadius: '0.5rem', border: '1px solid rgba(0,0,0,0.1)', outline: 'none' }} />
-                  </div>
-                  <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <label style={{ fontSize: '0.9rem', marginBottom: '0.5rem', color: 'var(--text-color)' }}>Email Address *</label>
-                    <input type="email" placeholder="your.email@example.com" style={{ padding: '0.8rem 1rem', borderRadius: '0.5rem', border: '1px solid rgba(0,0,0,0.1)', outline: 'none' }} />
-                  </div>
-
-                  <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <label style={{ fontSize: '0.9rem', marginBottom: '0.5rem', color: 'var(--text-color)' }}>Phone Number *</label>
-                    <input type="tel" placeholder="+91 98765 43210" style={{ padding: '0.8rem 1rem', borderRadius: '0.5rem', border: '1px solid rgba(0,0,0,0.1)', outline: 'none' }} />
-                  </div>
-                  <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <label style={{ fontSize: '0.9rem', marginBottom: '0.5rem', color: 'var(--text-color)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                      <Calendar size={16} style={{ color: 'var(--primary-color)' }} /> Event Date *
-                    </label>
-                    <input type="date" style={{ padding: '0.8rem 1rem', borderRadius: '0.5rem', border: '1px solid rgba(0,0,0,0.1)', outline: 'none', color: 'var(--text-color)' }} />
-                  </div>
-
-                  <div className="form-full" style={{ display: 'flex', flexDirection: 'column' }}>
-                    <label style={{ fontSize: '0.9rem', marginBottom: '0.5rem', color: 'var(--text-color)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                      <MapPin size={16} style={{ color: 'var(--primary-color)' }} /> Event Location *
-                    </label>
-                    <input type="text" placeholder="Enter event venue address" style={{ padding: '0.8rem 1rem', borderRadius: '0.5rem', border: '1px solid rgba(0,0,0,0.1)', outline: 'none' }} />
-                  </div>
-
-                  <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <label style={{ fontSize: '0.9rem', marginBottom: '0.5rem', color: 'var(--text-color)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                      <Users size={16} style={{ color: 'var(--primary-color)' }} /> Number of Guests *
-                    </label>
-                    <input type="number" placeholder="e.g., 100" style={{ padding: '0.8rem 1rem', borderRadius: '0.5rem', border: '1px solid rgba(0,0,0,0.1)', outline: 'none' }} />
-                  </div>
-                  <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <label style={{ fontSize: '0.9rem', marginBottom: '0.5rem', color: 'var(--text-color)' }}>Event Type *</label>
-                    <select style={{ padding: '0.8rem 1rem', borderRadius: '0.5rem', border: '1px solid rgba(0,0,0,0.1)', outline: 'none', background: '#fff', color: 'var(--text-secondary)' }}>
-                      <option value="">Select event type</option>
-                      <option value="wedding">Wedding</option>
-                      <option value="corporate">Corporate</option>
-                      <option value="birthday">Birthday</option>
-                      <option value="other">Other</option>
-                    </select>
-                  </div>
-
-                  <div className="form-full" style={{ display: 'flex', flexDirection: 'column' }}>
-                    <label style={{ fontSize: '0.9rem', marginBottom: '0.5rem', color: 'var(--text-color)' }}>Select Package</label>
-                    <select style={{ padding: '0.8rem 1rem', borderRadius: '0.5rem', border: '1px solid rgba(0,0,0,0.1)', outline: 'none', background: '#fff', color: 'var(--text-secondary)' }}>
-                      <option value="">Choose a package (optional)</option>
-                      <option value="standard-veg">Standard Veg (₹800/plate)</option>
-                      <option value="premium-veg">Premium Veg (₹1200/plate)</option>
-                      <option value="standard-non-veg"> Pro Veg (₹1500/plate)</option>
-                      <option value="royal-awadhi">Royal Awadhi Veg (₹2000/plate)</option>
-                    </select>
-                  </div>
-
-                  <div className="form-full" style={{ display: 'flex', flexDirection: 'column' }}>
-                    <label style={{ fontSize: '0.9rem', marginBottom: '0.5rem', color: 'var(--text-color)' }}>Additional Message</label>
-                    <textarea rows="4" placeholder="Any special requirements or preferences..." style={{ padding: '0.8rem 1rem', borderRadius: '0.5rem', border: '1px solid rgba(0,0,0,0.1)', outline: 'none', resize: 'vertical' }}></textarea>
-                  </div>
-
-                  <div className="form-full" style={{ marginTop: '1rem' }}>
-                    <button type="button" className="btn-primary" style={{ width: '100%', borderRadius: '2rem', padding: '1rem', fontSize: '1.1rem', fontWeight: '500' }}>Submit Booking Request</button>
-                  </div>
-                </form>
+                <BookingForm />
               </div>
             </div>
           </section>
@@ -672,25 +610,7 @@ function App() {
                 {/* Right Column: Form */}
                 <div className="form-card">
                   <h3 style={{ fontSize: '1.75rem', color: 'var(--secondary-color)', marginBottom: '2rem' }}>Send Us a Message</h3>
-                  <form style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                    <div>
-                      <label style={{ display: 'block', fontSize: '0.9rem', marginBottom: '0.5rem', color: 'var(--text-color)', fontWeight: '500' }}>Your Name *</label>
-                      <input type="text" placeholder="Enter your name" style={{ width: '100%', padding: '0.8rem 1rem', borderRadius: '0.5rem', border: '1px solid rgba(0,0,0,0.1)', outline: 'none' }} />
-                    </div>
-                    <div>
-                      <label style={{ display: 'block', fontSize: '0.9rem', marginBottom: '0.5rem', color: 'var(--text-color)', fontWeight: '500' }}>Email Address *</label>
-                      <input type="email" placeholder="your.email@example.com" style={{ width: '100%', padding: '0.8rem 1rem', borderRadius: '0.5rem', border: '1px solid rgba(0,0,0,0.1)', outline: 'none' }} />
-                    </div>
-                    <div>
-                      <label style={{ display: 'block', fontSize: '0.9rem', marginBottom: '0.5rem', color: 'var(--text-color)', fontWeight: '500' }}>Phone Number *</label>
-                      <input type="tel" placeholder="+91 98765 43210" style={{ width: '100%', padding: '0.8rem 1rem', borderRadius: '0.5rem', border: '1px solid rgba(0,0,0,0.1)', outline: 'none' }} />
-                    </div>
-                    <div>
-                      <label style={{ display: 'block', fontSize: '0.9rem', marginBottom: '0.5rem', color: 'var(--text-color)', fontWeight: '500' }}>Your Message *</label>
-                      <textarea rows="4" placeholder="Tell us about your event or inquiry..." style={{ width: '100%', padding: '0.8rem 1rem', borderRadius: '0.5rem', border: '1px solid rgba(0,0,0,0.1)', outline: 'none', resize: 'vertical' }}></textarea>
-                    </div>
-                    <button type="button" className="btn-primary" style={{ width: '100%', marginTop: '1rem', borderRadius: '2rem', padding: '1rem', fontSize: '1rem' }}>Send Message</button>
-                  </form>
+                  <ContactForm />
                 </div>
               </div>
 
@@ -733,7 +653,8 @@ function App() {
                           <option value="800">Standard Veg (₹800)</option>
                           <option value="1200">Premium Veg (₹1200)</option>
                           <option value="1500">Standard Non-Veg (₹1500)</option>
-                          <option value="2000">Royal Awadhi Non-Veg (₹2000)</option>
+                          <option value="2000">Royal Awadhi (₹2000)</option>
+                          <option value="">Other </option>
                         </select>
                       </div>
                       <div className="calc-result">

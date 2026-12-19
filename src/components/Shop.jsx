@@ -38,7 +38,7 @@ const SHOP_CATEGORIES = [
   {
     id: 'Dairy Products',
     title: 'Dairy & Fresh',
-    shortDesc: 'Fresh Paneer, Pure Khoya (Mawa), Green Matar, Milk, Dahi & Ghee.',
+    shortDesc: 'Fresh Paneer, Pure Khoya (Mawa), Green Valley Matar, Milk, Dahi & Ghee.',
     image: '/shop/dairy.jpg',
     groupNote: 'Fresh daily supply • Retail & bulk available'
   },
@@ -65,42 +65,42 @@ const SHOP_ITEMS = [
     category: 'Sweets',
     tag: 'Bestseller',
     desc: 'Soft, warm khoya gulab jamuns soaked in fragrant saffron-cardamom sugar syrup.',
-    image: '/shop/sweets.jpg'
+    image: '/shop/sweets-gulab-jamun.jpg'
   },
   {
     name: 'Rasmalai',
     category: 'Sweets',
     tag: 'Popular',
     desc: 'Delicate chhena patties steeped in chilled saffron and pistachio malai milk.',
-    image: '/shop/sweets.jpg'
+    image: '/shop/sweets-rasmalai.jpg'
   },
   {
     name: 'Barfi & Kaju Katli',
     category: 'Sweets',
     tag: 'Fresh Daily',
     desc: 'Rich milk barfi, pistachio barfi, and classic silver-leaf kaju katli for every occasion.',
-    image: '/shop/sweets.jpg'
+    image: '/shop/sweets-barfi-kaju-katli.jpg'
   },
   {
     name: 'Motichoor & Besan Laddu',
     category: 'Sweets',
     tag: 'Festival Special',
     desc: 'Aromatic laddus prepared in pure ghee, ideal for celebrations and gift boxes.',
-    image: '/shop/sweets.jpg'
+    image: '/shop/sweets-laddu.jpg'
   },
   {
     name: 'Hot Jalebi & Imarti',
     category: 'Sweets',
     tag: 'Served Hot',
     desc: 'Crispy, golden spiral jalebis and imartis dipped fresh in warm sugar syrup.',
-    image: '/shop/sweets.jpg'
+    image: '/shop/sweets-jalebi-imarti.jpg'
   },
   {
     name: 'Custom Mithai Gift Box',
     category: 'Sweets',
     tag: 'Bulk Available',
     desc: 'Assorted freshly packed sweet boxes for weddings, festivals, and family gifting.',
-    image: '/shop/sweets.jpg'
+    image: '/shop/sweets-gift-box.jpg'
   },
 
   // Dairy Products
@@ -109,42 +109,42 @@ const SHOP_ITEMS = [
     category: 'Dairy Products',
     tag: 'Daily Fresh',
     desc: 'Soft, pure, preservative-free paneer made fresh every morning for home & party cooking.',
-    image: '/shop/dairy.jpg'
+    image: '/shop/dairy-paneer.jpg'
   },
   {
     name: 'Pure Khoya (Mawa)',
     category: 'Dairy Products',
     tag: 'Pure & Thick',
     desc: 'Authentic slow-reduced khoya ideal for sweets, halwa, and festive dishes.',
-    image: '/shop/dairy.jpg'
+    image: '/shop/dairy-khoya.jpg'
   },
   {
-    name: 'Green Matar (Peas)',
+    name: 'Green Valley Matar',
     category: 'Dairy Products',
     tag: 'Fresh Stock',
     desc: 'Sweet, tender green matar available in retail packs and bulk quantities.',
-    image: '/shop/dairy.jpg'
+    image: '/shop/dairy-matar.jpg'
   },
   {
     name: 'Fresh Milk & Dahi (Curd)',
     category: 'Dairy Products',
     tag: 'Daily Supply',
     desc: 'Thick, creamy fresh milk and naturally set dahi for everyday kitchen needs.',
-    image: '/shop/dairy.jpg'
+    image: '/shop/dairy-milk-dahi.jpg'
   },
   {
     name: 'Desi Ghee & Butter',
     category: 'Dairy Products',
     tag: 'Pure Quality',
     desc: 'Aromatic desi ghee and fresh white butter prepared with traditional care.',
-    image: '/shop/dairy.jpg'
+    image: '/shop/dairy-ghee-butter.jpg'
   },
   {
     name: 'Fresh Cream & Chhena',
     category: 'Dairy Products',
     tag: 'Made to Order',
     desc: 'Fresh dairy cream and soft chhena available for desserts and special recipes.',
-    image: '/shop/dairy.jpg'
+    image: '/shop/dairy-cream-chhena.jpg'
   },
 
   // Snacks & Chai
@@ -153,21 +153,21 @@ const SHOP_ITEMS = [
     category: 'Snacks & Chai',
     tag: 'Evening Favorite',
     desc: 'Golden flaky samosas stuffed with spiced potatoes, served with mint & sweet chutneys.',
-    image: '/shop/snacks.jpg'
+    image: '/shop/snacks-samosa.jpg'
   },
   {
     name: 'Mix Pakodi (Pakora)',
     category: 'Snacks & Chai',
     tag: 'Served Hot',
     desc: 'Crispy assortment of potato, onion, paneer, and seasonal vegetable pakodis.',
-    image: '/shop/snacks.jpg'
+    image: '/shop/snacks-pakodi.jpg'
   },
   {
     name: 'Special Masala & Kulhad Chai',
     category: 'Snacks & Chai',
     tag: 'Must Try',
     desc: 'Strong, aromatic ginger-cardamom chai brewed fresh and served piping hot.',
-    image: '/shop/snacks.jpg'
+    image: '/shop/snacks-chai.jpg'
   },
   {
     name: 'Bread Pakoda & Kachori',
@@ -183,49 +183,49 @@ const SHOP_ITEMS = [
     category: 'Fast Food & Chaat',
     tag: 'Bestseller',
     desc: 'Wok-tossed noodles with crunchy vegetables, garlic, and signature street-style sauces.',
-    image: '/shop/fastfood.jpg'
+    image: '/shop/fastfood-chowmein.jpg'
   },
   {
     name: 'Special Chaat & Aloo Tikki',
     category: 'Fast Food & Chaat',
     tag: 'Popular',
     desc: 'Crispy spiced tikki topped with curd, sweet-tangy chutneys, and crunchy sev.',
-    image: '/shop/fastfood.jpg'
+    image: '/shop/fastfood-chaat-tikki.jpg'
   },
   {
     name: 'Crispy Pani Puri (Golgappe)',
     category: 'Fast Food & Chaat',
     tag: 'Street Classic',
     desc: 'Crunchy puris filled with spiced potato mix and chilled spicy mint & tamarind water.',
-    image: '/shop/fastfood.jpg'
+    image: '/shop/fastfood-panipuri.jpg'
   },
   {
     name: 'Veg Manchurian',
     category: 'Fast Food & Chaat',
     tag: 'Dry / Gravy',
     desc: 'Crispy vegetable balls tossed in savory Indo-Chinese garlic-soy sauce.',
-    image: '/shop/fastfood.jpg'
+    image: '/shop/fastfood-manchurian.jpg'
   },
   {
     name: 'Steamed & Fried Momos',
     category: 'Fast Food & Chaat',
     tag: 'Hot & Spicy',
     desc: 'Juicy veg momos served piping hot with fiery red garlic chutney and mayonnaise.',
-    image: '/shop/fastfood.jpg'
+    image: '/shop/fastfood-momos.jpg'
   },
   {
     name: 'Crispy French Fries',
     category: 'Fast Food & Chaat',
     tag: 'Kids Favorite',
     desc: 'Golden salted or masala-dusted crispy potato fries made fresh to order.',
-    image: '/shop/fastfood.jpg'
+    image: '/shop/fastfood-fries.jpg'
   },
   {
     name: 'Chilli Potato',
     category: 'Fast Food & Chaat',
     tag: 'Spicy Hit',
     desc: 'Crunchy glazed potato fingers tossed with capsicum, onions, sesame, and chilli sauce.',
-    image: '/shop/fastfood.jpg'
+    image: '/shop/fastfood-chilli-potato.jpg'
   },
   {
     name: 'Veg Fried Rice & More',
