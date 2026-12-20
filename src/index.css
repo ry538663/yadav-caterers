@@ -320,6 +320,8 @@ a {
   background-size: cover;
   background-position: center;
   z-index: -2;
+  will-change: opacity;
+  transform: translateZ(0);
 }
 
 .hero-overlay {
@@ -724,13 +726,14 @@ a {
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transition: opacity 1s ease-in-out, transform 4s ease-out;
-  transform: scale(1.1);
+  transition: opacity 0.9s ease-in-out, transform 3.5s ease-out;
+  transform: scale(1.06) translateZ(0);
+  will-change: opacity, transform;
 }
 
 .fade-slide-image.active {
   opacity: 1;
-  transform: scale(1);
+  transform: scale(1) translateZ(0);
 }
 
 /* Product Cards */
@@ -819,6 +822,8 @@ a {
   gap: 1.5rem;
   width: max-content;
   animation: slide 30s linear infinite;
+  will-change: transform;
+  transform: translateZ(0);
 }
 
 .image-slider-track:hover {

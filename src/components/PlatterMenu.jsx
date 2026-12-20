@@ -156,6 +156,7 @@ function PlatterMenu({ handleNavClick, initialVisibleCount = null, isStandalone 
                 alt={`Yadav Caterers ${menu.title} (${menu.subtitle})`}
                 className="platter-img"
                 loading="lazy"
+                decoding="async"
               />
               <span className="platter-zoom-chip">
                 <ZoomIn size={14} /> Full View
@@ -271,6 +272,7 @@ function PlatterMenu({ handleNavClick, initialVisibleCount = null, isStandalone 
             <img
               src={activeMenu.image}
               alt={`Yadav Caterers ${activeMenu.title} full menu`}
+              decoding="async"
               className={`platter-modal-img ${isZoomed ? 'zoomed' : ''}`}
               onClick={() => setIsZoomed((z) => !z)}
             />

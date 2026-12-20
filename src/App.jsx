@@ -12,6 +12,7 @@ function App() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [galleryFilter, setGalleryFilter] = useState('All');
   const [currentHeroSlide, setCurrentHeroSlide] = useState(0);
+  const [heroLoadedCount, setHeroLoadedCount] = useState(1);
   const [shopCategory, setShopCategory] = useState('All');
 
   const heroBackgroundImages = [
@@ -25,19 +26,44 @@ function App() {
     { src: "/back-img/5.jpg", position: "center 62%" }
   ];
 
+  // Progressively preload remaining hero images in the background so slide 1 paints instantly
   useEffect(() => {
+    let cancelled = false;
+    const total = heroBackgroundImages.length;
+    const preloadFrom = (idx) => {
+      if (cancelled || idx >= total) return;
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = img.onerror = () => {
+        if (!cancelled) {
+          setHeroLoadedCount((prev) => Math.max(prev, idx + 1));
+          setTimeout(() => preloadFrom(idx + 1), 250);
+        }
+      };
+      img.src = heroBackgroundImages[idx].src;
+    };
+    const starter = setTimeout(() => preloadFrom(1), 600);
+    return () => {
+      cancelled = true;
+      clearTimeout(starter);
+    };
+  }, [heroBackgroundImages.length]);
+
+  useEffect(() => {
+    if (activePage !== 'home') return undefined;
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % 10);
     }, 3000);
     return () => clearInterval(timer);
-  }, []);
+  }, [activePage]);
 
   useEffect(() => {
+    if (activePage !== 'home' || heroLoadedCount <= 1) return undefined;
     const heroTimer = setInterval(() => {
-      setCurrentHeroSlide((prev) => (prev + 1) % heroBackgroundImages.length);
+      setCurrentHeroSlide((prev) => (prev + 1) % heroLoadedCount);
     }, 4000);
     return () => clearInterval(heroTimer);
-  }, [heroBackgroundImages.length]);
+  }, [activePage, heroLoadedCount]);
 
   const services = [
     {
@@ -224,7 +250,7 @@ function App() {
         {activePage === 'home' && (
           <>
             <section className="hero">
-              {heroBackgroundImages.map((img, index) => (
+              {heroBackgroundImages.slice(0, heroLoadedCount).map((img, index) => (
                 <div
                   key={`hero-bg-${index}`}
                   className="hero-bg"
@@ -232,7 +258,7 @@ function App() {
                     backgroundImage: `url('${img.src}')`,
                     backgroundPosition: img.position,
                     opacity: index === currentHeroSlide ? 1 : 0,
-                    transition: 'opacity 1s ease-in-out'
+                    transition: 'opacity 0.9s ease-in-out'
                   }}
                 ></div>
               ))}
@@ -274,6 +300,8 @@ function App() {
                         src={src}
                         alt={`Catering view ${index + 1}`}
                         className={`fade-slide-image ${index === currentSlide ? 'active' : ''}`}
+                        loading={index === 0 ? 'eager' : 'lazy'}
+                        decoding="async"
                       />
                     ))}
                   </div>
@@ -290,7 +318,7 @@ function App() {
                   {services.map((service, index) => (
                     <div key={index} className="service-card" style={{ padding: '2rem', background: '#fff', borderRadius: '1rem', boxShadow: '0 4px 15px rgba(0,0,0,0.05)', textAlign: 'left' }}>
                       <div className="service-image-container" style={{ width: '100%', height: '200px', borderRadius: '0.5rem', overflow: 'hidden', marginBottom: '1.5rem' }}>
-                        <img src={service.image} alt={service.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                        <img src={service.image} alt={service.title} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                       </div>
                       <h3 className="service-title" style={{ fontSize: '1.5rem', marginBottom: '1.5rem', color: 'var(--secondary-color)' }}>{service.title}</h3>
                       <ul className="service-list" style={{ color: 'var(--text-secondary)', lineHeight: '1.8', listStyleType: 'none', padding: 0, margin: 0 }}>
@@ -317,11 +345,11 @@ function App() {
                   <div className="image-slider-track">
                     {/* First set of images */}
                     {sliderImages2.map((src, index) => (
-                      <img key={`sv-img1-${index}`} src={src} alt={`Service Setup ${index + 1}`} className="slider-image" />
+                      <img key={`sv-img1-${index}`} src={src} alt={`Service Setup ${index + 1}`} loading="lazy" decoding="async" className="slider-image" />
                     ))}
                     {/* Second set for infinite scroll effect */}
                     {sliderImages2.map((src, index) => (
-                      <img key={`sv-img2-${index}`} src={src} alt={`Service Setup ${index + 1} dup`} className="slider-image" />
+                      <img key={`sv-img2-${index}`} src={src} alt={`Service Setup ${index + 1} dup`} loading="lazy" decoding="async" className="slider-image" />
                     ))}
                   </div>
                 </div>
@@ -347,7 +375,7 @@ function App() {
 
                 <div className="about-grid about-grid-large-gap">
                   <div className="about-image-wrapper">
-                    <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=800&q=80" alt="Our Chefs" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=800&q=80" alt="Our Chefs" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   </div>
                   <div className="about-content" style={{ padding: '2rem 0' }}>
                     <h3 style={{ fontSize: '2rem', color: 'var(--secondary-color)', marginBottom: '1.5rem' }}>Our Story</h3>
@@ -451,7 +479,7 @@ function App() {
                 {services.map((service, index) => (
                   <div key={index} className="service-card">
                     <div className="service-image-container" style={{ width: '100%', height: '200px', borderRadius: '0.5rem', overflow: 'hidden', marginBottom: '1.5rem' }}>
-                      <img src={service.image} alt={service.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                      <img src={service.image} alt={service.title} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     </div>
                     <h3 className="service-title" style={{ marginBottom: '1.5rem' }}>{service.title}</h3>
                     <ul className="service-list" style={{ color: 'var(--text-secondary)', lineHeight: '1.8', listStyleType: 'none', padding: 0, margin: 0, textAlign: 'left' }}>
@@ -534,6 +562,8 @@ function App() {
                         <img
                           src={`/gallary/event-${imgIndex}.jpeg`}
                           alt={`${galleryFilter} Event ${i + 1}`}
+                          loading="lazy"
+                          decoding="async"
                           style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.3s ease' }}
                           onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
                           onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'}

@@ -271,7 +271,7 @@ export function ShopHighlightSection({ onOpenShop }) {
                 onClick={() => onOpenShop(cat.id)}
               >
                 <div className="shop-cat-img-wrap">
-                  <img src={cat.image} alt={cat.title} className="shop-cat-img" />
+                  <img src={cat.image} alt={cat.title} loading="lazy" decoding="async" className="shop-cat-img" />
                   <span className="shop-cat-count">{count} Items</span>
                 </div>
                 <div className="shop-cat-body">
@@ -437,6 +437,8 @@ export function ShopPage({ initialCategory = 'All', handleNavClick }) {
                         <img
                           src={item.image}
                           alt={item.name}
+                          loading="lazy"
+                          decoding="async"
                           className="shop-item-thumb"
                         />
                         <span className="shop-item-tag">{item.tag}</span>
@@ -533,6 +535,8 @@ export function ShopPage({ initialCategory = 'All', handleNavClick }) {
             <img
               src="/shop/our-shop.jpg"
               alt="Yadav Sweets and Caterers shop at Bhagatganj Chauraha, Malhipur, Gonda"
+              loading="lazy"
+              decoding="async"
               className="shop-real-photo"
             />
             <div className="shop-photo-caption">
